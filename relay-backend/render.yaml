@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: relay-backend
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: ADMIN_SECRET
+        generateValue: true
